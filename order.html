@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Pesan - Moncella Bakery</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Moncella Bakery</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="cakes.html">Cakes</a>
+      <a href="contact.html">Contact</a>
+      <a href="order.html">Pesan</a>
+      <a href="chef.html">Chef</a>
+    </nav>
+  </header>
+
+  <section class="order">
+    <form id="orderForm">
+      <h2>Formulir Pemesanan</h2>
+
+      <label for="nama">Nama</label>
+      <input type="text" id="nama" name="nama" required>
+
+      <label for="produk">Produk</label>
+      <select id="produk" name="produk" required>
+        <option value="" disabled selected>Pilih produk</option>
+        <option value="Red Velvet" data-price="250000">Red Velvet - Rp 250.000</option>
+        <option value="Chocolate Fudge" data-price="280000">Chocolate Fudge - Rp 280.000</option>
+        <option value="Strawberry Shortcake" data-price="260000">Strawberry Shortcake - Rp 260.000</option>
+        <option value="Lemon Sunshine" data-price="240000">Lemon Sunshine - Rp 240.000</option>
+        <option value="Blueberry Delight" data-price="270000">Blueberry Delight - Rp 270.000</option>
+        <option value="Matcha Green Tea" data-price="300000">Matcha Green Tea - Rp 300.000</option>
+        <option value="Caramel Crunch" data-price="280000">Caramel Crunch - Rp 280.000</option>
+        <option value="Tropical Paradise" data-price="290000">Tropical Paradise - Rp 290.000</option>
+      </select>
+
+      <label for="jumlah">Jumlah</label>
+      <input type="number" id="jumlah" name="jumlah" min="1" value="1" required>
+
+      <label for="pesan">Catatan</label>
+      <textarea id="pesan" name="pesan"></textarea>
+
+      <div class="total">
+        <p><strong>Total Harga:</strong> <span id="totalHarga">Rp 0</span></p>
+      </div>
+
+      <button type="submit">Pesan Sekarang</button>
+    </form>
+  </section>
+
+  <footer>
+    <div class="footer-content">
+      <p>© 2025 Moncella Bakery. All Rights Reserved. With GPT 5</p>
+      <p>Jl. Yapid. 12, Bekasi | 📞 0812-8085-0651 | ✉️ moncellabakery@gmail.com</p>
+      <div class="socials">
+        <a href="#">Instagram</a>
+        <a href="#">Facebook</a>
+        <a href="#">TikTok</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const produkSelect = document.getElementById('produk');
+    const jumlahInput = document.getElementById('jumlah');
+    const totalHarga = document.getElementById('totalHarga');
+
+    function updateTotal() {
+      const selectedOption = produkSelect.options[produkSelect.selectedIndex];
+      const price = selectedOption.getAttribute('data-price');
+      const jumlah = jumlahInput.value;
+      if (price && jumlah) {
+        const total = price * jumlah;
+        totalHarga.textContent = "Rp " + total.toLocaleString('id-ID');
+      } else {
+        totalHarga.textContent = "Rp 0";
+      }
+    }
+
+    produkSelect.addEventListener('change', updateTotal);
+    jumlahInput.addEventListener('input', updateTotal);
+  </script>
+</body>
+</html>
